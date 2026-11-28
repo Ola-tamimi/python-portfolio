@@ -58,3 +58,21 @@ def search(keyword):
             matches += 1
 
     print(f"Matches: {matches}")
+
+    # Report failed logins from an IP address
+def ip_report(ip):
+    count = 0
+
+    for line in LOG.splitlines():
+        if get_field(line, "ip") == ip and get_status(line) == "FAILED":
+            time = line[:5]
+            user = get_field(line, "user")
+
+            print(f"{time} {user}")
+            count += 1
+
+    print(f"Failed logins from {ip}: {count}")
+
+    if count >= ALERT_LIMIT:
+        print("ALERT: possible password guessing.")
+        
