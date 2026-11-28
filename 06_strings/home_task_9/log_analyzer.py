@@ -82,3 +82,10 @@ def mask(word):
         return "*"
 
     return word[0] + "*" * (len(word) - 2) + word[-1]        
+
+# Display the log with masked usernames
+def show_masked():
+    for line in LOG.splitlines():
+        user = get_field(line, "user")
+        hidden = mask(user)
+        print(line.replace("user=" + user, "user=" + hidden))
