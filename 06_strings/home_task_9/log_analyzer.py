@@ -89,3 +89,12 @@ def show_masked():
         user = get_field(line, "user")
         hidden = mask(user)
         print(line.replace("user=" + user, "user=" + hidden))
+
+# Display the main menu
+def show_menu():
+    print("AUTH LOG ANALYZER")
+    print("1. Summary")
+    print("2. Search")
+    print("3. IP report")
+    print("4. Masked log")
+    print("q. Quit")
