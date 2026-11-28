@@ -28,3 +28,13 @@ def get_field(line, name):
 # Get the login status
 def get_status(line):
     return line.split()[1]
+
+# Count lines with a specific status
+def count_status(status):
+    count = 0
+
+    for line in LOG.splitlines():
+        if get_status(line) == status:
+            count += 1
+
+    return count
