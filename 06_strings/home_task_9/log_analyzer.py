@@ -98,3 +98,30 @@ def show_menu():
     print("3. IP report")
     print("4. Masked log")
     print("q. Quit")
+
+# Main program
+show_menu()
+
+while True:
+    choice = input("Choice: ").strip().lower()
+
+    if choice == "1":
+        show_summary()
+
+    elif choice == "2":
+        keyword = input("Keyword: ")
+        search(keyword)
+
+    elif choice == "3":
+        ip = input("IP: ")
+        ip_report(ip)
+
+    elif choice == "4":
+        show_masked()
+
+    elif choice == "q":
+        print("Bye.")
+        break
+
+    else:
+        print("Unknown choice.")
