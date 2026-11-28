@@ -24,3 +24,7 @@ def get_field(line, name):
         return line[start:]
 
     return line[start:end]
+
+# Get the login status
+def get_status(line):
+    return line.split()[1]
