@@ -38,3 +38,9 @@ def count_status(status):
             count += 1
 
     return count
+
+# Display the log summary
+def show_summary():
+    print(f"Lines: {len(LOG.splitlines())}")
+    print(f"Failed: {count_status('FAILED')}")
+    print(f"OK: {count_status('OK')}")
