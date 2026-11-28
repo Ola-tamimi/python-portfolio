@@ -75,4 +75,10 @@ def ip_report(ip):
 
     if count >= ALERT_LIMIT:
         print("ALERT: possible password guessing.")
-        
+
+# Mask the middle characters of a username
+def mask(word):
+    if len(word) <= 2:
+        return "*"
+
+    return word[0] + "*" * (len(word) - 2) + word[-1]        
