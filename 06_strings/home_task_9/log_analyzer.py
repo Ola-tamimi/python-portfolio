@@ -44,3 +44,17 @@ def show_summary():
     print(f"Lines: {len(LOG.splitlines())}")
     print(f"Failed: {count_status('FAILED')}")
     print(f"OK: {count_status('OK')}")
+
+    # Search for a keyword in the log
+def search(keyword):
+    matches = 0
+    number = 0
+
+    for line in LOG.splitlines():
+        number += 1
+
+        if keyword.lower() in line.lower():
+            print(f"{number}: {line}")
+            matches += 1
+
+    print(f"Matches: {matches}")
